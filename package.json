@@ -1,0 +1,54 @@
+{
+  "name": "@moikapy/cf-helpers",
+  "version": "0.1.0",
+  "description": "Cloudflare Workers/D1 utilities — safe D1 helpers, rate limiting, error classification, SSRF guard",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./d1": {
+      "import": "./dist/d1-helpers.js",
+      "types": "./dist/d1-helpers.d.ts"
+    },
+    "./rate-limit": {
+      "import": "./dist/rate-limiter.js",
+      "types": "./dist/rate-limiter.d.ts"
+    },
+    "./error": {
+      "import": "./dist/error-classifier.js",
+      "types": "./dist/error-classifier.d.ts"
+    },
+    "./ssrf": {
+      "import": "./dist/ssrf-guard.js",
+      "types": "./dist/ssrf-guard.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md"
+  ],
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "d1",
+    "rate-limiting",
+    "ssrf",
+    "edge"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.6"
+  }
+}
